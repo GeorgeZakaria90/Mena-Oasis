@@ -1,1 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https:; img-src 'self' https: data:;" />
+  <title>Mena Oasis | مينا واحة</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script>
+    if (window.Pi) {
+      window.Pi.init({ version: "2.0", sandbox: false });
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: #065f46;
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 26px; margin-bottom: 10px; color: #ffffff; }
+    p { color: #cbd5e1; line-height: 1.7; margin-bottom: 18px; }
+    .info {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .info div { margin-bottom: 8px; }
+    .info div:last-child { margin-bottom: 0; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    button, a.btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary { background: #eab308; color: #0f172a; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    #status {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #93c5fd;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Pi Network App</span>
+    <h1>Mena Oasis</h1>
+    <p>مرحباً بكم في تطبيق فندق <strong>Mena Oasis</strong> — إقامة مريحة وخدمات متكاملة.</p>
 
+    <div class="info">
+      <div><strong>اسم الفندق:</strong> Mena Oasis</div>
+      <div><strong>رقم التواصل:</strong> <span dir="ltr">+201020038636</span></div>
+      <div><strong>الرابط الرسمي:</strong> <span dir="ltr">https://georgezakaria90.github.io/Mena-Oasis/</span></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" onclick="authenticatePi()">تسجيل الدخول عبر Pi</button>
+      <a class="btn btn-secondary" href="tel:+201020038636">اتصال مباشر</a>
+    </div>
+
+    <div id="status">جاهز للتحقق والربط.</div>
+  </main>
+
+  <script>
+    async function authenticatePi() {
+      const statusEl = document.getElementById("status");
+      if (!window.Pi) {
+        statusEl.textContent
