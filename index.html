@@ -103,3 +103,17 @@
       const statusEl = document.getElementById("status");
       if (!window.Pi) {
         statusEl.textContent
+        = "افتح الصفحة داخل Pi Browser لتفعيل مصادقة Pi.";
+      return;
+    }
+    try {
+      statusEl.textContent = "جاري المصادقة مع Pi...";
+      const authResult = await window.Pi.authenticate(["username"], () => {});
+      statusEl.textContent = "تم تسجيل الدخول بنجاح باسم: @" + authResult.user.username;
+    } catch (err) {
+      statusEl.textContent = "تعذر إتمام المصادقة: " + (err && err.message ? err.message : "خطأ");
+    }
+  }
+</script>
+</body>
+</html>
